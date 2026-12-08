@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipCheck — Pre-launch OG image, meta tags &amp; favicon kit</title>
+<meta name="description" content="Generate a launch-ready OG image, copy-ready meta tags, a full favicon pack and live social previews in your browser. No backend, no sign-up.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShipCheck — Pre-launch kit for solo developers">
+<meta property="og:description" content="OG image studio, meta tag generator, favicon pack and social previews — download the whole kit as one ZIP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C9F76F'/%3E%3Cpath d='M9 16.5l4.2 4.2L23 11' fill='none' stroke='%230A0C08' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#og" data-i18n="a11y.skip">Skip to the tools</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="#top" aria-label="ShipCheck">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 16.5l4.2 4.2L23 11" fill="none" stroke="#0A0C08" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand__name">ShipCheck</span>
+      <span class="brand__beta">MVP</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#og" data-i18n="nav.og">OG Studio</a>
+      <a href="#meta" data-i18n="nav.meta">Meta Tags</a>
+      <a href="#favicon" data-i18n="nav.favicon">Favicons</a>
+      <a href="#preview" data-i18n="nav.preview">Preview</a>
+      <a href="#pro" data-i18n="nav.pricing">Pricing</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" class="seg__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="seg__btn" data-lang="ko" aria-pressed="false">KO</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" data-i18n-aria="a11y.theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.2 8.2 0 019.6 4a8.4 8.4 0 1010.4 10.4z"/></svg>
+      </button>
+      <button type="button" class="btn btn--primary btn--sm" data-open-pro>
+        <span data-i18n="cta.getPro">Get Pro Pack</span>
+        <span class="price-badge">$9</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Pre-launch kit · zero backend</span></p>
+        <h1>
+          <span data-i18n="hero.title1">Ship the link</span><br>
+          <span class="hero__accent" data-i18n="hero.title2">as sharp as the product.</span>
+        </h1>
+        <p class="hero__sub" data-i18n="hero.sub">An OG image studio, meta tag generator, favicon pack and live social previews — all in your browser. Download the whole kit as one ZIP, drop it in your repo, ship.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#og">
+            <span data-i18n="hero.cta">Start with the OG image</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--quiet" href="#pro" data-i18n="hero.cta2">See what Pro adds</a>
+        </div>
+        <ul class="hero__chips">
+          <li data-i18n="hero.chip1">No sign-up</li>
+          <li data-i18n="hero.chip2">No server</li>
+          <li data-i18n="hero.chip3">Deploys as static files</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="link-card">
+          <div class="link-card__media">
+            <canvas id="hero-canvas" width="960" height="504"></canvas>
+            <span class="tag-mono">1200 × 630</span>
+          </div>
+          <div class="link-card__body">
+            <span class="link-card__fav" id="hero-fav">S</span>
+            <div class="link-card__text">
+              <span class="link-card__domain" id="hero-domain">shipcheck.app</span>
+              <strong class="link-card__title" id="hero-title-echo">Ship your idea before the weekend</strong>
+              <span class="link-card__desc" id="hero-desc-echo">OG image, meta tags and favicon pack — one pass.</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero__glow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── OG STUDIO ───────────────────────── -->
+  <section class="section" id="og">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="num">01</span><span data-i18n="og.eyebrow">OG Image Studio</span></p>
+        <h2 data-i18n="og.heading">One canvas. Seven launch-ready designs.</h2>
+        <p class="section-sub" data-i18n="og.sub">Pick a template, type your words, pick an accent. Every pixel renders locally on a real 1200×630 canvas — download a crisp PNG instantly.</p>
+      </header>
+
+      <div class="studio">
+        <div class="studio__controls">
+          <div class="block">
+            <div class="block__head">
+              <h3 data-i18n="og.templates">Template</h3>
+              <span class="hint" data-i18n="og.templatesHint">Standard is free · the rest ship with Pro</span>
+            </div>
+            <div class="template-grid" id="og-templates" role="radiogroup" aria-label="OG templates"></div>
+          </div>
+
+          <div class="block">
+            <div class="block__head">
+              <h3 data-i18n="og.content">Content</h3>
+              <button type="button" class="link-btn" id="og-example" data-i18n="og.example">Reset example</button>
+            </div>
+            <div class="field-grid">
+              <label class="field field--wide">
+                <span class="field__label"><span data-i18n="og.titleLabel">Headline</span><em class="field__count" id="og-title-count">0</em></span>
+                <input type="text" id="og-title" maxlength="90" autocomplete="off" data-i18n-ph="og.titlePh" placeholder="Ship your idea before the weekend">
+              </label>
+              <label class="field field--wide">
+                <span class="field__label"><span data-i18n="og.subLabel">Subline</span><em class="field__count" id="og-sub-count">0</em></span>
+                <input type="text" id="og-subtitle" maxlength="120" autocomplete="off" data-i18n-ph="og.subPh" placeholder="OG image, meta tags and favicon pack — one pass.">
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="og.badgeLabel">Badge / tag</span>
+                <input type="text" id="og-badge" maxlength="26" autocomplete="off" data-i18n-ph="og.badgePh" placeholder="PRE-LAUNCH KIT">
+              </label>
+              <label class="field">
+                <span class="field__label" data-i18n="og.domainLabel">Domain</span>
+                <input type="text" id="og-domain" maxlength="40" autocomplete="off" placeholder="shipcheck.app">
+              </label>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block__head">
+              <h3 data-i18n="og.style">Style</h3>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <span class="field__label" data-i18n="og.accent">Accent color</span>
+                <div class="color-row">
+                  <label class="color-swatch color-swatch--input">
+                    <input type="color" id="og-accent" value="#C9F76F" aria-label="Accent color">
+                  </label>
+                  <div class="swatches" id="og-swatches"></div>
+                </div>
+              </div>
+              <label class="field">
+                <span class="field__label" data-i18n="og.font">Typeface</span>
+                <select id="og-font">
+                  <option value="auto" data-i18n="og.fontAuto">Template default</option>
+                  <option value="sans" data-i18n="og.fontSans">Sans — Inter</option>
+                  <option value="serif" data-i18n="og.fontSerif">Serif — Instrument</option>
+                  <option value="mono" data-i18n="og.fontMono">Mono — JetBrains</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio__stage">
+          <div class="stage">
+            <div class="stage__chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="stage__file">og-image.png</span>
+              <span class="stage__dim">1200×630</span>
+            </div>
+            <div class="stage__canvas">
+              <canvas id="og-canvas" width="1200" height="630"></canvas>
+              <div class="stage__lock" id="og-lock" hidden>
+                <span class="lock-badge">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8.2 10.5V8a3.8 3.8 0 017.6 0v2.5"/></svg>
+                  <span data-i18n="og.locked">Preview only · Pro template</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="stage__actions">
+            <button type="button" class="btn btn--primary" id="og-download">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></svg>
+              <span data-i18n="og.download">Download PNG</span>
+            </button>
+            <button type="button" class="btn btn--ghost" id="og-download-all">
+              <span data-i18n="og.downloadAll">All 7 variants</span>
+              <span class="pro-chip">PRO</span>
+            </button>
+            <span class="hint stage__hint" id="og-hint" data-i18n="og.freeHint">Standard template exports free.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── META TAGS ───────────────────────── -->
+  <section class="section section--alt" id="meta">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="num">02</span><span data-i18n="meta.eyebrow">SEO &amp; Meta Tags</span></p>
+        <h2 data-i18n="meta.heading">The head block your link deserves.</h2>
+        <p class="section-sub" data-i18n="meta.sub">Open Graph, Twitter cards, canonical and JSON-LD — generated as copy-ready HTML, plus robots.txt and sitemap.xml for the same site.</p>
+      </header>
+
+      <div class="split">
+        <form class="card form" id="meta-form" autocomplete="off">
+          <div class="field-grid">
+            <label class="field field--wide">
+              <span class="field__label"><span data-i18n="meta.siteTitle">Site title</span><em class="field__count" id="meta-title-count">0/60</em></span>
+              <input type="text" id="meta-title" maxlength="120" placeholder="ShipCheck — Pre-launch kit for solo developers">
+            </label>
+            <label class="field field--wide">
+              <span class="field__label"><span data-i18n="meta.siteDesc">Description</span><em class="field__count" id="meta-desc-count">0/160</em></span>
+              <textarea id="meta-desc" rows="3" maxlength="300" placeholder="Generate OG images, meta tags and favicon packs for your launch in one pass."></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="meta.url">Site URL</span>
+              <input type="url" id="meta-url" placeholder="https://shipcheck.app">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="meta.handle">X / Twitter handle</span>
+              <input type="text" id="meta-handle" placeholder="@shipcheck">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="meta.theme">Theme color</span>
+              <div class="color-row">
+                <label class="color-swatch color-swatch--input">
+                  <input type="color" id="meta-theme-color" value="#08090B" aria-label="Theme color">
+                </label>
+                <input type="text" id="meta-theme" class="mono-input" value="#08090B" maxlength="9" aria-label="Theme color hex">
+              </div>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="meta.image">OG image path</span>
+              <input type="text" id="meta-image" placeholder="/og-image.png">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="meta.robots">Robots policy</span>
+              <select id="meta-robots">
+                <option value="index, follow" data-i18n="meta.robotsIndex">index, follow</option>
+                <option value="index, nofollow" data-i18n="meta.robotsIndexNoFollow">index, nofollow</option>
+                <option value="noindex, follow" data-i18n="meta.robotsNoIndexFollow">noindex, follow</option>
+                <option value="noindex, nofollow" data-i18n="meta.robotsNone">noindex, nofollow</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="meta.jsonld">JSON-LD type</span>
+              <select id="meta-jsonld">
+                <option value="SoftwareApplication" data-i18n="meta.ldApp">SoftwareApplication</option>
+                <option value="WebSite" data-i18n="meta.ldSite">WebSite</option>
+                <option value="none" data-i18n="meta.ldNone">None</option>
+              </select>
+            </label>
+          </div>
+          <p class="form__note" data-i18n="meta.note">Nothing leaves your browser. Paths are resolved against the site URL you enter.</p>
+        </form>
+
+        <div class="code-panel">
+          <div class="code-panel__head">
+            <div class="tabs" role="tablist" id="meta-tabs">
+              <button type="button" class="tab is-active" data-tab="html" role="tab" aria-selected="true">meta.html</button>
+              <button type="button" class="tab" data-tab="robots" role="tab" aria-selected="false">robots.txt</button>
+              <button type="button" class="tab" data-tab="sitemap" role="tab" aria-selected="false">sitemap.xml</button>
+            </div>
+            <div class="code-panel__actions">
+              <button type="button" class="btn btn--ghost btn--xs" id="meta-copy">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 9V6.2A2.2 2.2 0 0012.8 4H6.2A2.2 2.2 0 004 6.2v6.6A2.2 2.2 0 006.2 15H9"/></svg>
+                <span data-i18n="ui.copy">Copy</span>
+              </button>
+              <button type="button" class="btn btn--ghost btn--xs" id="meta-download">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></svg>
+                <span data-i18n="ui.download">Download</span>
+              </button>
+            </div>
+          </div>
+          <pre class="code" id="meta-output" aria-live="polite"></pre>
+          <p class="code-panel__foot hint" id="meta-foot"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── FAVICONS ───────────────────────── -->
+  <section class="section" id="favicon">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="num">03</span><span data-i18n="fav.eyebrow">Favicon &amp; App Icon Pack</span></p>
+        <h2 data-i18n="fav.heading">Every icon size, from one little mark.</h2>
+        <p class="section-sub" data-i18n="fav.sub">Type an emoji or initials, or drop in a logo. ShipCheck renders the five icons browsers and phones actually ask for, with a matching web manifest.</p>
+      </header>
+
+      <div class="split split--reverse">
+        <div class="icon-stage card">
+          <div class="icon-stage__head">
+            <h3 data-i18n="fav.preview">Generated icons</h3>
+            <span class="tag-mono">PNG · 5 sizes</span>
+          </div>
+          <div class="icon-grid" id="fav-previews"></div>
+          <div class="icon-stage__meta">
+            <div class="mini-block">
+              <div class="mini-block__head">
+                <h4>site.webmanifest</h4>
+                <button type="button" class="link-btn" id="fav-copy-manifest" data-i18n="ui.copy">Copy</button>
+              </div>
+              <pre class="code code--mini" id="fav-manifest"></pre>
+            </div>
+            <div class="mini-block">
+              <div class="mini-block__head">
+                <h4>&lt;head&gt; tags</h4>
+                <button type="button" class="link-btn" id="fav-copy-tags" data-i18n="ui.copy">Copy</button>
+              </div>
+              <pre class="code code--mini" id="fav-tags"></pre>
+            </div>
+          </div>
+          <div class="icon-stage__actions">
+            <button type="button" class="btn btn--primary btn--sm" id="fav-download-zip">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></svg>
+              <span data-i18n="fav.downloadPack">Download icon pack</span>
+              <span class="pro-chip">PRO</span>
+            </button>
+            <span class="hint" data-i18n="fav.freeHint">Free: click any icon to save it individually.</span>
+          </div>
+        </div>
+
+        <div class="card form">
+          <div class="field-grid">
+            <label class="field">
+              <span class="field__label" data-i18n="fav.emoji">Emoji</span>
+              <input type="text" id="fav-emoji" maxlength="8" value="🚀" class="emoji-input" placeholder="🚀">
+            </label>
+            <label class="field">
+              <span class="field__label" data-i18n="fav.initials">Initials (if no emoji)</span>
+              <input type="text" id="fav-initials" maxlength="3" value="S" placeholder="S">
+            </label>
+            <div class="field field--wide">
+              <span class="field__label" data-i18n="fav.bg">Background</span>
+              <div class="color-row">
+                <label class="color-swatch color-swatch--input">
+                  <input type="color" id="fav-color-a" value="#C9F76F" aria-label="Gradient start">
+                </label>
+                <label class="color-swatch color-swatch--input">
+                  <input type="color" id="fav-color-b" value="#4ADE80" aria-label="Gradient end">
+                </label>
+                <div class="swatches" id="fav-swatches"></div>
+              </div>
+            </div>
+            <label class="field">
+              <span class="field__label" data-i18n="fav.shape">Shape</span>
+              <select id="fav-shape">
+                <option value="rounded" data-i18n="fav.shapeRounded">Rounded square</option>
+                <option value="square" data-i18n="fav.shapeSquare">Square</option>
+                <option value="circle" data-i18n="fav.shapeCircle">Circle</option>
+              </select>
+            </label>
+            <div class="field">
+              <span class="field__label" data-i18n="fav.logo">Or upload a logo</span>
+              <label class="upload" id="fav-drop">
+                <input type="file" id="fav-file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.8 9.2L12 5l4.2 4.2M5 18.5h14"/></svg>
+                <span id="fav-file-label" data-i18n="fav.upload">Choose PNG / SVG</span>
+              </label>
+              <button type="button" class="link-btn" id="fav-clear-image" hidden data-i18n="fav.clearImage">Remove image</button>
+            </div>
+          </div>
+          <p class="form__note" data-i18n="fav.note">Icons are drawn at each exact size, not scaled, so 16px stays legible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── SOCIAL PREVIEW ───────────────────────── -->
+  <section class="section section--alt" id="preview">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="num">04</span><span data-i18n="social.eyebrow">Live Social Preview</span></p>
+        <h2 data-i18n="social.heading">See the link before they do.</h2>
+        <p class="section-sub" data-i18n="social.sub">Your current OG image and meta text, rendered the way X, Slack, LinkedIn and KakaoTalk show them. Change anything above and the cards follow.</p>
+      </header>
+
+      <div class="social">
+        <div class="tabs tabs--platforms" role="tablist" id="social-tabs">
+          <button type="button" class="tab is-active" data-platform="x" role="tab" aria-selected="true">X (Twitter)</button>
+          <button type="button" class="tab" data-platform="slack" role="tab" aria-selected="false">Slack / Discord</button>
+          <button type="button" class="tab" data-platform="linkedin" role="tab" aria-selected="false">LinkedIn</button>
+          <button type="button" class="tab" data-platform="kakao" role="tab" aria-selected="false">KakaoTalk</button>
+        </div>
+
+        <div class="social__stage">
+          <!-- X -->
+          <div class="social-panel is-active" data-panel="x">
+            <div class="x-post">
+              <div class="x-post__avatar" id="x-avatar">S</div>
+              <div class="x-post__main">
+                <div class="x-post__head">
+                  <strong id="x-name">ShipCheck</strong>
+                  <span id="x-handle">@shipcheck</span>
+                  <span class="x-post__time">· 2h</span>
+                </div>
+                <p class="x-post__body" data-i18n="social.postText">Shipping this weekend. Everything your link needs, in one pass 👇</p>
+                <article class="x-card">
+                  <div class="x-card__img"><img id="x-img" alt="Link preview"></div>
+                  <div class="x-card__meta">
+                    <span id="x-domain" class="x-card__domain">shipcheck.app</span>
+                    <strong id="x-title">ShipCheck — Pre-launch kit</strong>
+                    <span id="x-desc">OG image, meta tags and favicon pack.</span>
+                  </div>
+                </article>
+                <div class="x-post__actions">
+                  <span>◯ 12</span><span>↻ 48</span><span>♡ 236</span><span>↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slack -->
+          <div class="social-panel" data-panel="slack">
+            <div class="slack-msg">
+              <div class="slack-msg__avatar" id="slack-avatar">S</div>
+              <div class="slack-msg__main">
+                <div class="slack-msg__head"><strong id="slack-name">ShipCheck</strong><span class="slack-msg__app">APP</span><span class="slack-msg__time">10:24</span></div>
+                <div class="slack-attach">
+                  <span class="slack-attach__bar"></span>
+                  <div class="slack-attach__body">
+                    <span class="slack-attach__site" id="slack-domain">ShipCheck</span>
+                    <strong class="slack-attach__title" id="slack-title">ShipCheck — Pre-launch kit</strong>
+                    <p class="slack-attach__desc" id="slack-desc">OG image, meta tags and favicon pack.</p>
+                    <img id="slack-img" alt="Link preview">
+                    <div class="slack-attach__actions"><span>Open link</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="social-panel" data-panel="linkedin">
+            <div class="li-post">
+              <div class="li-post__head">
+                <div class="li-post__avatar" id="li-avatar">S</div>
+                <div>
+                  <strong id="li-name">ShipCheck</strong>
+                  <span id="li-sub">1,204 followers · 2h</span>
+                </div>
+              </div>
+              <p class="li-post__body" data-i18n="social.postTextLi">Shipping this weekend — the pre-launch kit for solo developers.</p>
+              <article class="li-card">
+                <img id="li-img" alt="Link preview">
+                <div class="li-card__meta">
+                  <strong id="li-title">ShipCheck — Pre-launch kit</strong>
+                  <span id="li-desc">OG image, meta tags and favicon pack.</span>
+                  <span class="li-card__domain" id="li-domain">shipcheck.app</span>
+                </div>
+              </article>
+              <div class="li-post__actions"><span>👍 Like</span><span>💬 Comment</span><span>↗ Repost</span><span>✉ Send</span></div>
+            </div>
+          </div>
+
+          <!-- KakaoTalk -->
+          <div class="social-panel" data-panel="kakao">
+            <div class="kakao">
+              <div class="kakao__room">
+                <div class="kakao__bubble-wrap">
+                  <div class="kakao__bubble">
+                    <img id="kakao-img" alt="Link preview">
+                    <div class="kakao__text">
+                      <strong id="kakao-title">ShipCheck — Pre-launch kit</strong>
+                      <span id="kakao-desc">OG image, meta tags and favicon pack.</span>
+                      <span class="kakao__domain" id="kakao-domain">shipcheck.app</span>
+                    </div>
+                  </div>
+                  <span class="kakao__time">오후 2:31</span>
+                </div>
+                <div class="kakao__bubble-wrap kakao__bubble-wrap--me">
+                  <div class="kakao__bubble kakao__bubble--me" data-i18n="social.kakaoReply">이거 봤어? 이번 주말에 출시한대</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="social__note hint" data-i18n="social.note">Previews approximate each platform's unfurl. Real cards depend on their crawlers and cache.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── PRO / PRICING ───────────────────────── -->
+  <section class="section" id="pro">
+    <div class="wrap">
+      <div class="pricing">
+        <div class="pricing__copy">
+          <p class="eyebrow"><span class="num">05</span><span data-i18n="pro.eyebrow">Pro Pack</span></p>
+          <h2 data-i18n="pro.heading">One price. Ship every launch after this one.</h2>
+          <p class="section-sub" data-i18n="pro.sub">The free tier is genuinely useful. Pro is for the part that takes a whole afternoon: every template, every icon size and the full ZIP kit in one click.</p>
+          <ul class="feature-list">
+            <li><span class="tick">✓</span><span data-i18n="pro.f1">All 7 OG templates, instead of the standard one</span></li>
+            <li><span class="tick">✓</span><span data-i18n="pro.f2">One-click ZIP: every OG variant, favicon and config file</span></li>
+            <li><span class="tick">✓</span><span data-i18n="pro.f3">Batch export of all templates at 1200×630</span></li>
+            <li><span class="tick">✓</span><span data-i18n="pro.f4">Favicon pack with manifest, robots.txt and sitemap.xml</span></li>
+            <li><span class="tick">✓</span><span data-i18n="pro.f5">Lifetime license — no subscription, no account</span></li>
+          </ul>
+        </div>
+
+        <div class="pricing__card card">
+          <div class="pricing__badge" data-i18n="pro.launchPrice">Launch price</div>
+          <div class="pricing__price"><span class="pricing__amount">$9</span><span class="pricing__once" data-i18n="pro.once">one-time · lifetime</span></div>
+          <p class="pricing__note" data-i18n="pro.note">No account needed. Your license key unlocks this browser instantly.</p>
+          <button type="button" class="btn btn--primary btn--block" id="pro-buy" data-open-pro data-i18n="pro.buy">Get the Pro Pack</button>
+
+          <div class="license">
+            <div class="license__head">
+              <span class="field__label" data-i18n="pro.haveKey">Already have a key?</span>
+              <button type="button" class="link-btn" id="license-demo" data-i18n="pro.demo">Try a demo key</button>
+            </div>
+            <div class="license__row">
+              <input type="text" id="license-input" placeholder="SHIP-XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off">
+              <button type="button" class="btn btn--ghost btn--sm" id="license-apply" data-i18n="pro.apply">Apply</button>
+            </div>
+            <p class="license__status" id="license-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── SHIP IT ───────────────────────── -->
+  <section class="ship-strip">
+    <div class="wrap ship-strip__inner">
+      <div>
+        <h2 data-i18n="ship.heading">Ready to ship?</h2>
+        <p data-i18n="ship.sub">Download everything as one ZIP: og-image.png, icon pack, meta.html, robots.txt, sitemap.xml.</p>
+      </div>
+      <div class="ship-strip__actions">
+        <button type="button" class="btn btn--primary" id="bundle-download">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></svg>
+          <span data-i18n="ship.download">Download the full kit</span>
+          <span class="pro-chip pro-chip--dark">PRO</span>
+        </button>
+        <span class="hint" id="bundle-hint" data-i18n="ship.hint">ZIP is built in your browser — nothing is uploaded.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 16.5l4.2 4.2L23 11" fill="none" stroke="#0A0C08" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>ShipCheck</span>
+      <span class="footer__meta" data-i18n="footer.tagline">A pre-launch kit for people who ship alone.</span>
+    </div>
+    <div class="footer__links">
+      <a href="#og" data-i18n="nav.og">OG Studio</a>
+      <a href="#meta" data-i18n="nav.meta">Meta Tags</a>
+      <a href="#favicon" data-i18n="nav.favicon">Favicons</a>
+      <a href="#pro" data-i18n="nav.pricing">Pricing</a>
+    </div>
+    <p class="footer__legal" data-i18n="footer.legal">Static site · runs entirely in your browser · no analytics</p>
+  </div>
+</footer>
+
+<!-- Pro modal -->
+<dialog class="modal" id="pro-modal" aria-labelledby="pro-modal-title">
+  <div class="modal__body">
+    <button type="button" class="modal__close" id="pro-close" aria-label="Close">×</button>
+    <p class="eyebrow"><span class="dot"></span><span data-i18n="pro.eyebrow">Pro Pack</span></p>
+    <h2 id="pro-modal-title" data-i18n="modal.heading">Unlock the whole kit</h2>
+    <p class="modal__sub" data-i18n="modal.sub">All 7 OG templates, the favicon pack, the full ZIP bundle and batch export. One payment, kept forever.</p>
+    <ul class="feature-list feature-list--compact">
+      <li><span class="tick">✓</span><span data-i18n="pro.f1">All 7 OG templates, instead of the standard one</span></li>
+      <li><span class="tick">✓</span><span data-i18n="pro.f2">One-click ZIP: every OG variant, favicon and config file</span></li>
+      <li><span class="tick">✓</span><span data-i18n="pro.f3">Batch export of all templates at 1200×630</span></li>
+    </ul>
+    <div class="modal__price"><strong>$9</strong><span data-i18n="pro.once">one-time · lifetime</span></div>
+    <button type="button" class="btn btn--primary btn--block" id="pro-checkout" data-i18n="modal.checkout">Continue to checkout</button>
+    <p class="modal__foot" id="pro-checkout-note" data-i18n="modal.checkoutNote">Checkout opens at Polar.sh — the link is a placeholder in this MVP build.</p>
+    <div class="license license--modal">
+      <div class="license__row">
+        <input type="text" id="license-input-modal" placeholder="SHIP-XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off" aria-label="License key">
+        <button type="button" class="btn btn--ghost btn--sm" id="license-apply-modal" data-i18n="pro.apply">Apply</button>
+      </div>
+      <p class="license__status" id="license-status-modal" aria-live="polite"></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<noscript><div class="noscript">ShipCheck needs JavaScript — everything renders in your browser.</div></noscript>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
