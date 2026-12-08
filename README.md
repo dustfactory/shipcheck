@@ -30,6 +30,11 @@ No environment variables, no functions, no KV.
 
 ```
 index.html                all sections + the Pro modal
+og-image.png              ShipCheck's own 1200×630 card (drawn with Minimal Dark)
+favicon-16x16.png         favicon-32x32.png   apple-touch-icon.png
+icon-192.png  icon-512.png                    brand mark at every size
+site.webmanifest          installable manifest for the same icons
+robots.txt  sitemap.xml   own SEO files, same shape the app generates
 assets/css/styles.css     design system, dark + light themes
 assets/js/app.js          wiring: state, events, exports
 assets/js/config.js       PRO_CHECKOUT_URL, price, licence pattern  ← edit this

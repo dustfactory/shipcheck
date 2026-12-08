@@ -3,16 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Primary meta tags -->
 <title>ShipCheck — Pre-launch OG image, meta tags &amp; favicon kit</title>
 <meta name="description" content="Generate a launch-ready OG image, copy-ready meta tags, a full favicon pack and live social previews in your browser. No backend, no sign-up.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#08090B">
+<link rel="canonical" href="https://dustfactory.github.io/shipcheck/">
+
+<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="ShipCheck — Pre-launch kit for solo developers">
-<meta property="og:description" content="OG image studio, meta tag generator, favicon pack and social previews — download the whole kit as one ZIP.">
+<meta property="og:site_name" content="ShipCheck">
+<meta property="og:title" content="ShipCheck — Pre-launch OG image, meta tags &amp; favicon kit">
+<meta property="og:description" content="Generate a launch-ready OG image, copy-ready meta tags, a full favicon pack and live social previews in your browser. No backend, no sign-up.">
+<meta property="og:url" content="https://dustfactory.github.io/shipcheck/">
+<meta property="og:image" content="https://dustfactory.github.io/shipcheck/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShipCheck — lime check mark on a near-black card with the tagline Pre-launch OG image, meta tags and favicon kit.">
+<meta property="og:locale" content="en_US">
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShipCheck — Pre-launch OG image, meta tags &amp; favicon kit">
+<meta name="twitter:description" content="Generate a launch-ready OG image, copy-ready meta tags, a full favicon pack and live social previews in your browser. No backend, no sign-up.">
+<meta name="twitter:image" content="https://dustfactory.github.io/shipcheck/og-image.png">
+<meta name="twitter:image:alt" content="ShipCheck — lime check mark on a near-black card with the tagline Pre-launch OG image, meta tags and favicon kit.">
+
+<!-- Icons & manifest -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C9F76F'/%3E%3Cpath d='M9 16.5l4.2 4.2L23 11' fill='none' stroke='%230A0C08' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ShipCheck",
+  "url": "https://dustfactory.github.io/shipcheck/",
+  "description": "Generate a launch-ready OG image, copy-ready meta tags, a full favicon pack and live social previews in your browser.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (web)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C9F76F'/%3E%3Cpath d='M9 16.5l4.2 4.2L23 11' fill='none' stroke='%230A0C08' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -87,7 +133,7 @@
           <div class="link-card__body">
             <span class="link-card__fav" id="hero-fav">S</span>
             <div class="link-card__text">
-              <span class="link-card__domain" id="hero-domain">shipcheck.app</span>
+              <span class="link-card__domain" id="hero-domain">dustfactory.github.io/shipcheck</span>
               <strong class="link-card__title" id="hero-title-echo">Ship your idea before the weekend</strong>
               <span class="link-card__desc" id="hero-desc-echo">OG image, meta tags and favicon pack — one pass.</span>
             </div>
@@ -137,7 +183,7 @@
               </label>
               <label class="field">
                 <span class="field__label" data-i18n="og.domainLabel">Domain</span>
-                <input type="text" id="og-domain" maxlength="40" autocomplete="off" placeholder="shipcheck.app">
+                <input type="text" id="og-domain" maxlength="40" autocomplete="off" placeholder="dustfactory.github.io/shipcheck">
               </label>
             </div>
           </div>
@@ -224,11 +270,11 @@
             </label>
             <label class="field">
               <span class="field__label" data-i18n="meta.url">Site URL</span>
-              <input type="url" id="meta-url" placeholder="https://shipcheck.app">
+              <input type="url" id="meta-url" placeholder="https://dustfactory.github.io/shipcheck/">
             </label>
             <label class="field">
               <span class="field__label" data-i18n="meta.handle">X / Twitter handle</span>
-              <input type="text" id="meta-handle" placeholder="@shipcheck">
+              <input type="text" id="meta-handle" placeholder="@yourhandle">
             </label>
             <label class="field">
               <span class="field__label" data-i18n="meta.theme">Theme color</span>
@@ -402,14 +448,14 @@
               <div class="x-post__main">
                 <div class="x-post__head">
                   <strong id="x-name">ShipCheck</strong>
-                  <span id="x-handle">@shipcheck</span>
+                  <span id="x-handle">@yourhandle</span>
                   <span class="x-post__time">· 2h</span>
                 </div>
                 <p class="x-post__body" data-i18n="social.postText">Shipping this weekend. Everything your link needs, in one pass 👇</p>
                 <article class="x-card">
                   <div class="x-card__img"><img id="x-img" alt="Link preview"></div>
                   <div class="x-card__meta">
-                    <span id="x-domain" class="x-card__domain">shipcheck.app</span>
+                    <span id="x-domain" class="x-card__domain">dustfactory.github.io/shipcheck</span>
                     <strong id="x-title">ShipCheck — Pre-launch kit</strong>
                     <span id="x-desc">OG image, meta tags and favicon pack.</span>
                   </div>
@@ -457,7 +503,7 @@
                 <div class="li-card__meta">
                   <strong id="li-title">ShipCheck — Pre-launch kit</strong>
                   <span id="li-desc">OG image, meta tags and favicon pack.</span>
-                  <span class="li-card__domain" id="li-domain">shipcheck.app</span>
+                  <span class="li-card__domain" id="li-domain">dustfactory.github.io/shipcheck</span>
                 </div>
               </article>
               <div class="li-post__actions"><span>👍 Like</span><span>💬 Comment</span><span>↗ Repost</span><span>✉ Send</span></div>
@@ -474,7 +520,7 @@
                     <div class="kakao__text">
                       <strong id="kakao-title">ShipCheck — Pre-launch kit</strong>
                       <span id="kakao-desc">OG image, meta tags and favicon pack.</span>
-                      <span class="kakao__domain" id="kakao-domain">shipcheck.app</span>
+                      <span class="kakao__domain" id="kakao-domain">dustfactory.github.io/shipcheck</span>
                     </div>
                   </div>
                   <span class="kakao__time">오후 2:31</span>
