@@ -21,7 +21,7 @@ let current = loadState(STORAGE) || { key: '', demo: false, verified: false };
 
 export function isPro() {
   if (!current || !current.key) return false;
-  if (current.demo) return true;
+  if (current.demo) return isDemoKey(current.key);
   return Boolean(current.verified);
 }
 
