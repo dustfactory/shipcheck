@@ -389,23 +389,62 @@ function wantPro() {
   toast(t('toast.proRequired'));
 }
 
-function applyLicenseFrom(input, statusEl) {
-  const res = license.applyKey(input.value);
+const LICENSE_ERRORS = {
+  format: 'toast.invalidKey',
+  invalid: 'toast.licenseInvalid',
+  refunded: 'toast.licenseRefunded',
+  network: 'toast.licenseNetwork',
+};
+
+function setLicenseStatus(statusEl, text, state) {
+  if (!statusEl) return;
+  statusEl.textContent = text;
+  statusEl.classList.remove('is-ok', 'is-err');
+  if (state) statusEl.classList.add(`is-${state}`);
+}
+
+function setLicenseBusy(input, statusEl, button, busy) {
+  if (button) {
+    button.disabled = busy;
+    button.classList.toggle('is-loading', busy);
+  }
+  if (input) {
+    input.disabled = busy;
+    input.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+  if (busy) setLicenseStatus(statusEl, t('license.checking'));
+}
+
+/* Gumroad keys are verified with their API, so this is async: the button
+   spins while we wait, and each failure reason gets its own message. */
+async function applyLicenseFrom(input, statusEl, button) {
+  if (!input) return;
+  const raw = String(input.value || '').trim();
+  const looksLikeGumroad = license.isGumroadKeyFormat(raw);
+  if (looksLikeGumroad) setLicenseBusy(input, statusEl, button, true);
+
+  let res;
+  try {
+    res = await license.applyKey(raw);
+  } catch {
+    res = { ok: false, reason: 'network' };
+  }
+
+  setLicenseBusy(input, statusEl, button, false);
+
   if (!res.ok) {
-    if (statusEl) {
-      statusEl.textContent = t('toast.invalidKey');
-      statusEl.classList.remove('is-ok');
-      statusEl.classList.add('is-err');
-    }
-    toast(t('toast.invalidKey'));
+    const message = t(LICENSE_ERRORS[res.reason] || 'toast.invalidKey');
+    setLicenseStatus(statusEl, message, 'err');
+    toast(message, 'error');
     return;
   }
+
   onLicenseChange();
-  if (statusEl) {
-    statusEl.classList.remove('is-err');
-    statusEl.classList.add('is-ok');
-    statusEl.textContent = res.demo ? t('license.demoActive') : t('license.active', { key: license.licenseKey() });
-  }
+  setLicenseStatus(
+    statusEl,
+    res.demo ? t('license.demoActive') : t('license.active', { key: license.licenseKey() }),
+    'ok',
+  );
   toast(res.demo ? t('toast.demoUnlocked') : t('toast.proUnlocked'));
 }
 
@@ -783,16 +822,19 @@ function boot() {
     else toast(t('toast.checkoutSoon'));
   });
 
-  $('#license-apply').addEventListener('click', () => applyLicenseFrom($('#license-input'), $('#license-status')));
+  $('#license-apply').addEventListener('click', () => applyLicenseFrom($('#license-input'), $('#license-status'), $('#license-apply')));
   $('#license-input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); applyLicenseFrom($('#license-input'), $('#license-status')); }
+    if (e.key === 'Enter') { e.preventDefault(); applyLicenseFrom($('#license-input'), $('#license-status'), $('#license-apply')); }
   });
   $('#license-demo').addEventListener('click', () => {
     license.unlockDemo();
     onLicenseChange();
     toast(t('toast.demoUnlocked'));
   });
-  $('#license-apply-modal').addEventListener('click', () => applyLicenseFrom($('#license-input-modal'), $('#license-status-modal')));
+  $('#license-apply-modal').addEventListener('click', () => applyLicenseFrom($('#license-input-modal'), $('#license-status-modal'), $('#license-apply-modal')));
+  $('#license-input-modal').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); applyLicenseFrom($('#license-input-modal'), $('#license-status-modal'), $('#license-apply-modal')); }
+  });
 
   /* nav highlight */
   if ('IntersectionObserver' in window) {

@@ -43,30 +43,47 @@ assets/js/canvas-kit.js   typography / wrapping / fitting helpers
 assets/js/meta-generator.js  <head> HTML, robots.txt, sitemap.xml
 assets/js/favicon.js      icon rendering + web manifest + <head> snippet
 assets/js/social.js       X / Slack / LinkedIn / KakaoTalk cards
-assets/js/license.js      local licence check (replace before selling)
+assets/js/license.js      demo key + Gumroad licence verification
 assets/js/zip.js          dependency-free ZIP writer (store method)
 assets/js/i18n.js         EN + KO copy
 assets/js/utils.js        DOM, download, colour helpers
 ```
 
-## Adding the checkout link
+## Checkout link and licence keys
 
-Open `assets/js/config.js` and paste your Polar.sh or Gumroad checkout URL:
+The Pro Pack is sold on Gumroad (`https://doyoukim.gumroad.com/l/shipcheck-pro`).
+`assets/js/config.js` holds the three values that connect the sale:
 
 ```js
-PRO_CHECKOUT_URL: 'https://buy.polar.sh/polar_cl_xxxxxxxx',
+PRO_CHECKOUT_URL: 'https://doyoukim.gumroad.com/l/shipcheck-pro',
+GUMROAD_PRODUCT_ID: 'vbegxEi04vIdg_uDsf1L-A==',
+GUMROAD_VERIFY_URL: 'https://api.gumroad.com/v2/licenses/verify',
 ```
 
-Until it is set, the checkout button shows a “not connected yet” toast and the demo
-licence key (`SHIP-DEMO-2026-LIVE`, via **Try a demo key**) unlocks Pro locally so the
-whole flow can be reviewed.
+With `PRO_CHECKOUT_URL` set, **Get the Pro Pack** opens the Gumroad page in a new
+tab. While it is empty, the button shows a “not connected yet” toast instead.
 
-### Before selling
+### How a key is checked
 
-`license.js` validates keys by shape only (`SHIP-XXXX-XXXX-XXXX`) and stores the result
-in `localStorage`. That is fine for a demo and useless as copy protection. Replace
-`isValidKey()` with a Polar licence-key validation call (or a signed key you verify
-with WebCrypto) when you wire up real payments.
+- The demo key (`SHIP-DEMO-2026-LIVE`, via **Try a demo key**) unlocks Pro locally
+  with no network call, so the whole flow can be reviewed without a purchase.
+- A real key (four groups of eight, as Gumroad issues them) is POSTed to
+  `api.gumroad.com/v2/licenses/verify` with the product id. Pro opens only when
+  Gumroad answers `success: true` for a sale that is not refunded, disputed or
+  charged back. Gumroad replies to an unknown key with HTTP 404 and
+  `{success: false}` inside the body, so the body decides, not the status code.
+- The verified key is remembered in `localStorage`, so a reload does not call
+  Gumroad again. The check is client-side: it stops casual sharing of a key, not a
+  determined one. For stronger protection, verify server-side at download time.
+- Errors are shown in place (and as a toast): wrong shape, unknown key, refunded
+  purchase, or no connection to Gumroad.
+
+### Gumroad product settings this depends on
+
+- **Generate a unique license key per sale** must be on for the product, or buyers
+  never receive a key.
+- The product must be published (`This product is not currently for sale` means no
+  one can buy yet), and the Gumroad account needs its payout/tax details filled in.
 
 ## Free vs Pro
 
